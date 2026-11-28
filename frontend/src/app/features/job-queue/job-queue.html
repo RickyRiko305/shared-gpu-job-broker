@@ -1,0 +1,212 @@
+
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Job Queue</h1>
+      <p>Monitor submitted jobs and execution status.</p>
+    </div>
+
+    <button class="btn btn-secondary"
+            [disabled]="loading()"
+            (click)="load()">
+      Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">{{ error() }}</div>
+  }
+
+  <section class="panel">
+
+    <div class="filter-bar">
+
+      <input class="filter-input"
+             placeholder="Search jobs..."
+             aria-label="Search jobs"
+             [ngModel]="search()"
+             (ngModelChange)="search.set($event)">
+
+      <select class="filter-input"
+              aria-label="Filter by team"
+              [ngModel]="selectedTeam()"
+              (ngModelChange)="selectedTeam.set($event)">
+
+        <option value="">All Teams</option>
+
+        @for (team of teams(); track team) {
+          <option [value]="team">{{ team }}</option>
+        }
+
+      </select>
+
+      <select class="filter-input"
+              aria-label="Filter by status"
+              [ngModel]="selectedStatus()"
+              (ngModelChange)="selectedStatus.set($event)">
+
+        <option value="">All Statuses</option>
+        <option value="queued">Queued</option>
+        <option value="running">Running</option>
+        <option value="succeeded">Succeeded</option>
+        <option value="failed">Failed</option>
+        <option value="cancelled">Cancelled</option>
+
+      </select>
+
+      <select class="filter-input"
+              aria-label="Filter by priority"
+              [ngModel]="selectedPriority()"
+              (ngModelChange)="selectedPriority.set($event)">
+
+        <option value="">All Priorities</option>
+        <option value="high">High</option>
+        <option value="normal">Normal</option>
+        <option value="low">Low</option>
+
+      </select>
+
+      <button class="btn btn-secondary"
+              (click)="clearFilters()">
+        Clear
+      </button>
+
+    </div>
+
+    <p class="muted">
+      Showing {{ filteredJobs().length }} of {{ jobs().length }} jobs
+    </p>
+
+    @if (loading()) {
+      <div class="loading-state">Loading jobs...</div>
+    } @else {
+
+      <div class="table-container">
+
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>Job ID</th>
+              <th>Team</th>
+              <th>GPUs</th>
+              <th>Est. Minutes</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Node ID</th>
+              <th>Submitted (UTC)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (job of filteredJobs(); track job.id) {
+
+              <tr>
+                <td>#{{ job.id }}</td>
+                <td>{{ job.team }}</td>
+                <td>{{ job.gpus }}</td>
+                <td>{{ job.estimated_minutes }}</td>
+                <td>{{ job.priority | titlecase }}</td>
+
+                <td>
+                  <span class="status"
+                        [ngClass]="job.status">
+                    {{ job.status }}
+                  </span>
+                </td>
+
+                <td>{{ job.node_id ?? '-' }}</td>
+
+                <td>
+                  {{ job.submitted_at * 1000 |
+                     date:'yyyy-MM-dd HH:mm:ss':'UTC' }}
+                </td>
+
+                <td>
+                  <button class="btn btn-secondary"
+                          (click)="selectedJob.set(job)">
+                    Details
+                  </button>
+                </td>
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="9" class="empty-state">
+                  No matching jobs found.
+                </td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+  </section>
+
+  @if (selectedJob(); as job) {
+
+    <section class="panel">
+
+      <div class="page-header">
+        <h3>Job #{{ job.id }} Details</h3>
+
+        <button class="btn btn-secondary"
+                (click)="selectedJob.set(null)">
+          Close
+        </button>
+      </div>
+
+      <div class="metric-row">
+        <span>Team</span>
+        <strong>{{ job.team }}</strong>
+      </div>
+
+      <div class="metric-row">
+        <span>GPU Requirement</span>
+        <strong>{{ job.gpus }}</strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Started (UTC)</span>
+        <strong>
+          {{ job.started_at != null
+             ? (job.started_at * 1000 |
+                date:'yyyy-MM-dd HH:mm:ss':'UTC')
+             : 'Not started' }}
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Completed (UTC)</span>
+        <strong>
+          {{ job.completed_at != null
+             ? (job.completed_at * 1000 |
+                date:'yyyy-MM-dd HH:mm:ss':'UTC')
+             : 'Not completed' }}
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Idempotency Key</span>
+        <strong class="job-key">{{ job.idempotency_key }}</strong>
+      </div>
+
+      @if (job.error_message) {
+        <div class="error-message">{{ job.error_message }}</div>
+      }
+
+    </section>
+
+  }
+
+</div>

@@ -1,0 +1,150 @@
+
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Team Metrics</h1>
+      <p>Analyze workload performance and resource usage by team.</p>
+    </div>
+
+    <button class="btn btn-secondary"
+            [disabled]="loading()"
+            (click)="load()">
+      Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading-state">Loading team metrics...</div>
+  } @else {
+
+    <div class="team-grid">
+
+      @for (team of teams(); track team.name) {
+
+        <section class="panel">
+
+          <h3>{{ team.name | titlecase }}</h3>
+
+          <div class="metric-row">
+            <span>Total Jobs</span>
+            <strong>{{ team.jobs.total }}</strong>
+          </div>
+
+          <div class="metric-row">
+            <span>Succeeded</span>
+            <strong>{{ team.jobs.succeeded }}</strong>
+          </div>
+
+          <div class="metric-row">
+            <span>Running</span>
+            <strong>{{ team.jobs.running }}</strong>
+          </div>
+
+          <div class="metric-row">
+            <span>Queued</span>
+            <strong>{{ team.jobs.queued }}</strong>
+          </div>
+
+          <div class="metric-row">
+            <span>Total Cost</span>
+            <strong>{{ team.total_cost | currency:'USD' }}</strong>
+          </div>
+
+          <div class="utilization">
+
+            <div class="metric-row">
+              <span>GPU Utilization</span>
+              <strong>
+                {{ team.gpu_utilization.utilization_percentage }}%
+              </strong>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-value"
+                   [style.width.%]="team.gpu_utilization.utilization_percentage">
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      } @empty {
+        <div class="empty-state">No team metrics available.</div>
+      }
+
+    </div>
+
+    <section class="panel">
+
+      <h3>Team Performance Comparison</h3>
+
+      <div class="table-container">
+
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>Team</th>
+              <th>Jobs</th>
+              <th>Average Wait (min)</th>
+              <th>P95 Wait (min)</th>
+              <th>Max Wait (min)</th>
+              <th>GPU Utilization</th>
+              <th>Nodes</th>
+              <th>Cost</th>
+              <th>Cost / Success</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (team of teams(); track team.name) {
+
+              <tr>
+                <td>{{ team.name }}</td>
+                <td>{{ team.jobs.total }}</td>
+                <td>{{ minutes(team.queue_wait.average_seconds) }}</td>
+                <td>{{ minutes(team.queue_wait.p95_seconds) }}</td>
+                <td>{{ minutes(team.queue_wait.max_seconds) }}</td>
+
+                <td>
+                  {{ team.gpu_utilization.utilization_percentage }}%
+                </td>
+
+                <td>{{ team.total_nodes }}</td>
+                <td>{{ team.total_cost | currency:'USD' }}</td>
+
+                <td>
+                  {{ team.cost_per_successful_job == null
+                     ? 'N/A'
+                     : (team.cost_per_successful_job | currency:'USD') }}
+                </td>
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="9" class="empty-state">
+                  No team data available.
+                </td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

@@ -1,0 +1,282 @@
+{
+    "replay": {
+        "submitted_jobs": 492,
+        "start_time": 1740967020,
+        "last_submission_time": 1741537980,
+        "end_time": 1741547468,
+        "trace_duration_seconds": 570960,
+        "simulation_duration_seconds": 580448,
+        "drain_duration_seconds": 9488
+    },
+    "performance": {
+        "current_time": 1741547468,
+        "jobs": {
+            "total": 492,
+            "queued": 0,
+            "running": 0,
+            "succeeded": 443,
+            "failed": 31,
+            "cancelled": 18,
+            "terminal": 492,
+            "success_rate_percentage": 90.04
+        },
+        "nodes": {
+            "total": 200,
+            "alive": 0,
+            "starting": 0,
+            "ready": 0,
+            "terminated": 196,
+            "failed": 4
+        },
+        "queue_wait": {
+            "sample_count": 492,
+            "average_seconds": 3933.0,
+            "p50_seconds": 474.0,
+            "p95_seconds": 15219,
+            "max_seconds": 16800
+        },
+        "queue_backlog": {
+            "queued_jobs": 0,
+            "unassigned_jobs": 0,
+            "reserved_jobs": 0,
+            "average_wait_seconds": null,
+            "max_wait_seconds": null
+        },
+        "turnaround": {
+            "sample_count": 492,
+            "average_seconds": 9347.63,
+            "p95_seconds": 18600,
+            "max_seconds": 174443
+        },
+        "throughput": {
+            "observation_seconds": 580448,
+            "completed_jobs_per_hour": 3.05,
+            "successful_jobs_per_hour": 2.75
+        },
+        "gpu_utilization": {
+            "provisioned_gpu_seconds": 9279701,
+            "used_gpu_seconds": 7573320,
+            "unused_gpu_seconds": 1706381,
+            "utilization_percentage": 81.61
+        },
+        "cost": {
+            "currency": "USD",
+            "total_cost": 2798.435833,
+            "cost_per_successful_job": 6.317011
+        },
+        "teams": {
+            "forecast": {
+                "jobs": {
+                    "total": 64,
+                    "queued": 0,
+                    "running": 0,
+                    "succeeded": 56,
+                    "failed": 3,
+                    "cancelled": 5,
+                    "terminal": 64,
+                    "success_rate_percentage": 87.5
+                },
+                "queue_wait": {
+                    "sample_count": 64,
+                    "average_seconds": 597.05,
+                    "p50_seconds": 382.0,
+                    "p95_seconds": 2746,
+                    "max_seconds": 5026
+                },
+                "queue_backlog": {
+                    "queued_jobs": 0,
+                    "unassigned_jobs": 0,
+                    "reserved_jobs": 0,
+                    "average_wait_seconds": null,
+                    "max_wait_seconds": null
+                },
+                "turnaround": {
+                    "sample_count": 64,
+                    "average_seconds": 7828.92,
+                    "p95_seconds": 24149,
+                    "max_seconds": 44926
+                },
+                "gpu_utilization": {
+                    "provisioned_gpu_seconds": 827973,
+                    "used_gpu_seconds": 603300,
+                    "unused_gpu_seconds": 224673,
+                    "utilization_percentage": 72.86
+                },
+                "total_nodes": 32,
+                "total_cost": 249.232778,
+                "cost_per_successful_job": 4.450585
+            },
+            "nlp": {
+                "jobs": {
+                    "total": 83,
+                    "queued": 0,
+                    "running": 0,
+                    "succeeded": 69,
+                    "failed": 10,
+                    "cancelled": 4,
+                    "terminal": 83,
+                    "success_rate_percentage": 83.13
+                },
+                "queue_wait": {
+                    "sample_count": 83,
+                    "average_seconds": 498.02,
+                    "p50_seconds": 365,
+                    "p95_seconds": 1616,
+                    "max_seconds": 1991
+                },
+                "queue_backlog": {
+                    "queued_jobs": 0,
+                    "unassigned_jobs": 0,
+                    "reserved_jobs": 0,
+                    "average_wait_seconds": null,
+                    "max_wait_seconds": null
+                },
+                "turnaround": {
+                    "sample_count": 83,
+                    "average_seconds": 5923.33,
+                    "p95_seconds": 17531,
+                    "max_seconds": 49825
+                },
+                "gpu_utilization": {
+                    "provisioned_gpu_seconds": 1657436,
+                    "used_gpu_seconds": 1333440,
+                    "unused_gpu_seconds": 323996,
+                    "utilization_percentage": 80.45
+                },
+                "total_nodes": 49,
+                "total_cost": 499.742361,
+                "cost_per_successful_job": 7.242643
+            },
+            "platform": {
+                "jobs": {
+                    "total": 25,
+                    "queued": 0,
+                    "running": 0,
+                    "succeeded": 22,
+                    "failed": 3,
+                    "cancelled": 0,
+                    "terminal": 25,
+                    "success_rate_percentage": 88.0
+                },
+                "queue_wait": {
+                    "sample_count": 25,
+                    "average_seconds": 606.28,
+                    "p50_seconds": 357,
+                    "p95_seconds": 3010,
+                    "max_seconds": 4630
+                },
+                "queue_backlog": {
+                    "queued_jobs": 0,
+                    "unassigned_jobs": 0,
+                    "reserved_jobs": 0,
+                    "average_wait_seconds": null,
+                    "max_wait_seconds": null
+                },
+                "turnaround": {
+                    "sample_count": 25,
+                    "average_seconds": 16722.28,
+                    "p95_seconds": 50100,
+                    "max_seconds": 171610
+                },
+                "gpu_utilization": {
+                    "provisioned_gpu_seconds": 1208603,
+                    "used_gpu_seconds": 700020,
+                    "unused_gpu_seconds": 508583,
+                    "utilization_percentage": 57.92
+                },
+                "total_nodes": 14,
+                "total_cost": 374.614444,
+                "cost_per_successful_job": 17.027929
+            },
+            "speech": {
+                "jobs": {
+                    "total": 56,
+                    "queued": 0,
+                    "running": 0,
+                    "succeeded": 50,
+                    "failed": 4,
+                    "cancelled": 2,
+                    "terminal": 56,
+                    "success_rate_percentage": 89.29
+                },
+                "queue_wait": {
+                    "sample_count": 56,
+                    "average_seconds": 662.7,
+                    "p50_seconds": 356.5,
+                    "p95_seconds": 1504,
+                    "max_seconds": 13587
+                },
+                "queue_backlog": {
+                    "queued_jobs": 0,
+                    "unassigned_jobs": 0,
+                    "reserved_jobs": 0,
+                    "average_wait_seconds": null,
+                    "max_wait_seconds": null
+                },
+                "turnaround": {
+                    "sample_count": 56,
+                    "average_seconds": 9130.2,
+                    "p95_seconds": 18027,
+                    "max_seconds": 174443
+                },
+                "gpu_utilization": {
+                    "provisioned_gpu_seconds": 3791944,
+                    "used_gpu_seconds": 3548160,
+                    "unused_gpu_seconds": 243784,
+                    "utilization_percentage": 93.57
+                },
+                "total_nodes": 47,
+                "total_cost": 1123.457222,
+                "cost_per_successful_job": 22.469144
+            },
+            "vision": {
+                "jobs": {
+                    "total": 264,
+                    "queued": 0,
+                    "running": 0,
+                    "succeeded": 246,
+                    "failed": 11,
+                    "cancelled": 7,
+                    "terminal": 264,
+                    "success_rate_percentage": 93.18
+                },
+                "queue_wait": {
+                    "sample_count": 264,
+                    "average_seconds": 6830.38,
+                    "p50_seconds": 6229.5,
+                    "p95_seconds": 16022,
+                    "max_seconds": 16800
+                },
+                "queue_backlog": {
+                    "queued_jobs": 0,
+                    "unassigned_jobs": 0,
+                    "reserved_jobs": 0,
+                    "average_wait_seconds": null,
+                    "max_wait_seconds": null
+                },
+                "turnaround": {
+                    "sample_count": 264,
+                    "average_seconds": 10140.15,
+                    "p95_seconds": 18480,
+                    "max_seconds": 42353
+                },
+                "gpu_utilization": {
+                    "provisioned_gpu_seconds": 1793745,
+                    "used_gpu_seconds": 1388400,
+                    "unused_gpu_seconds": 405345,
+                    "utilization_percentage": 77.4
+                },
+                "total_nodes": 58,
+                "total_cost": 551.389028,
+                "cost_per_successful_job": 2.241419
+            }
+        }
+    },
+    "input": {
+        "trace_file": "workload_trace.csv",
+        "total_records": 494,
+        "valid_records": 492,
+        "rejected_records": 2
+    },
+    "execution_seconds": 201.77
+}

@@ -1,0 +1,13 @@
+.filter-bar {
+  margin-bottom: 20px;
+}
+
+.job-key {
+  overflow-wrap: anywhere;
+}
+
+.data-table .btn {
+  min-height: 30px;
+  padding: 6px 12px;
+  font-size: 12px;
+}

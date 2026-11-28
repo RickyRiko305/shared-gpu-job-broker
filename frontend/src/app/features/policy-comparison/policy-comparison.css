@@ -1,0 +1,74 @@
+.comparison-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.comparison-legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comparison-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-rr,
+.rr-bar {
+  background: #2563eb;
+}
+
+.legend-fifo,
+.fifo-bar {
+  background: #94a3b8;
+}
+
+.comparison-metric {
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 100px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.comparison-row .progress-track {
+  height: 15px;
+}
+
+.comparison-row span:last-child {
+  text-align: right;
+}
+
+.team-details {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  padding: 14px;
+}
+
+.team-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.team-details .table-container {
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .comparison-row {
+    grid-template-columns: 75px minmax(0, 1fr) 70px;
+    gap: 6px;
+  }
+}

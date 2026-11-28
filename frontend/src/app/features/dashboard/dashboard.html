@@ -1,0 +1,188 @@
+
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Infrastructure Overview</h1>
+      <p>Monitor jobs, GPU capacity and infrastructure costs.</p>
+    </div>
+
+    <button class="btn btn-secondary"
+            [disabled]="loading()"
+            (click)="load()">
+      Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading() && !metrics()) {
+    <div class="loading-state">Loading dashboard...</div>
+  }
+
+  @if (metrics(); as data) {
+
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+        <div class="kpi-label">Total Jobs</div>
+        <div class="kpi-value">{{ data.jobs.total }}</div>
+        <div class="kpi-description">
+          {{ data.jobs.succeeded }} succeeded
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Alive GPU Nodes</div>
+        <div class="kpi-value">{{ data.nodes.alive }} / 10</div>
+        <div class="kpi-description">
+          {{ data.nodes.total }} total provisioned
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Total Cost</div>
+        <div class="kpi-value">
+          {{ data.cost.total_cost | currency:data.cost.currency }}
+        </div>
+        <div class="kpi-description">Infrastructure cost</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">GPU Utilization</div>
+        <div class="kpi-value">
+          {{ data.gpu_utilization.utilization_percentage }}%
+        </div>
+        <div class="kpi-description">Lifetime utilization</div>
+      </div>
+
+    </div>
+
+    <div class="two-column-grid">
+
+      <section class="panel">
+        <h3>Job Status Distribution</h3>
+
+        @for (status of statuses(); track status.name) {
+
+          <div class="status-row">
+
+            <div class="status-heading">
+              <span>{{ status.name }}</span>
+              <strong>{{ status.value }}</strong>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-value"
+                   [style.background]="status.color"
+                   [style.width.%]="percentage(status.value)">
+              </div>
+            </div>
+
+          </div>
+
+        }
+
+      </section>
+
+      <section class="panel">
+
+        <h3>GPU Utilization by Team</h3>
+
+        @for (team of teams(); track team.name) {
+
+          <div class="status-row">
+
+            <div class="status-heading">
+              <span>{{ team.name }}</span>
+              <strong>
+                {{ team.gpu_utilization.utilization_percentage }}%
+              </strong>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-value"
+                   [style.width.%]="team.gpu_utilization.utilization_percentage">
+              </div>
+            </div>
+
+          </div>
+
+        } @empty {
+          <div class="empty-state">No team data available.</div>
+        }
+
+      </section>
+
+      <section class="panel">
+
+        <h3>Queue Performance</h3>
+
+        <div class="metric-row">
+          <span>Average wait</span>
+          <strong>{{ minutes(data.queue_wait.average_seconds) }}</strong>
+        </div>
+
+        <div class="metric-row">
+          <span>Median wait</span>
+          <strong>{{ minutes(data.queue_wait.p50_seconds) }}</strong>
+        </div>
+
+        <div class="metric-row">
+          <span>P95 wait</span>
+          <strong>{{ minutes(data.queue_wait.p95_seconds) }}</strong>
+        </div>
+
+        <div class="metric-row">
+          <span>Maximum wait</span>
+          <strong>{{ minutes(data.queue_wait.max_seconds) }}</strong>
+        </div>
+
+      </section>
+
+      <section class="panel">
+
+        <h3>Infrastructure Status</h3>
+
+        <div class="metric-row">
+          <span>Starting nodes</span>
+          <strong>{{ data.nodes.starting }}</strong>
+        </div>
+
+        <div class="metric-row">
+          <span>Ready nodes</span>
+          <strong>{{ data.nodes.ready }}</strong>
+        </div>
+
+        <div class="metric-row">
+          <span>Terminated nodes</span>
+          <strong>{{ data.nodes.terminated }}</strong>
+        </div>
+
+        <div class="metric-row">
+          <span>Failed nodes</span>
+          <strong>{{ data.nodes.failed }}</strong>
+        </div>
+
+      </section>
+
+    </div>
+
+    <section class="panel">
+
+      <h3>Simulation Clock</h3>
+
+      <p class="clock">
+        {{ data.current_time * 1000 | date:'yyyy-MM-dd HH:mm:ss':'UTC' }}
+        UTC
+      </p>
+
+      <a routerLink="/simulation">Manage simulation</a>
+
+    </section>
+
+  }
+
+</div>

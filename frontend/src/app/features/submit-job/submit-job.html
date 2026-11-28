@@ -1,0 +1,179 @@
+
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Submit GPU Job</h1>
+      <p>Configure and submit a new GPU workload.</p>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">{{ error() }}</div>
+  }
+
+  @if (submittedJob(); as job) {
+
+    <div class="success-message">
+
+      Job #{{ job.id }} accepted successfully.
+
+      Current status: {{ job.status }}.
+
+      <a routerLink="/job-queue">View Job Queue</a>
+
+    </div>
+
+  }
+
+  <section class="panel submission-panel">
+
+    <h3>Job Configuration</h3>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <fieldset [disabled]="loading()">
+
+        <div class="form-grid">
+
+          <div class="form-field">
+
+            <label for="team">Team</label>
+
+            <input id="team"
+                   formControlName="team"
+                   placeholder="e.g. vision">
+
+            @if (form.controls.team.invalid &&
+                 form.controls.team.touched) {
+
+              <span class="field-error">
+                Enter a valid team name (maximum 100 characters).
+              </span>
+
+            }
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="gpus">Required GPUs</label>
+
+            <select id="gpus" formControlName="gpus">
+              <option [ngValue]="1">1 GPU</option>
+              <option [ngValue]="2">2 GPUs</option>
+              <option [ngValue]="4">4 GPUs</option>
+              <option [ngValue]="8">8 GPUs</option>
+            </select>
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="duration">
+              Estimated Duration (Minutes)
+            </label>
+
+            <input id="duration"
+                   type="number"
+                   min="0.01"
+                   step="any"
+                   formControlName="estimated_minutes">
+
+            @if (form.controls.estimated_minutes.invalid &&
+                 form.controls.estimated_minutes.touched) {
+
+              <span class="field-error">
+                Enter a duration of at least 0.01 minutes.
+              </span>
+
+            }
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="priority">Priority</label>
+
+            <select id="priority" formControlName="priority">
+              <option value="low">Low</option>
+              <option value="normal">Normal</option>
+              <option value="high">High</option>
+            </select>
+
+          </div>
+
+          <div class="form-field full-width">
+
+            <label for="key">Idempotency Key</label>
+
+            <input id="key"
+                   formControlName="idempotency_key"
+                   readonly>
+
+            <span class="muted">
+              Retained for retries to prevent duplicate jobs.
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+
+          <button class="btn btn-primary"
+                  type="submit"
+                  [disabled]="form.invalid || loading()">
+
+            {{ loading() ? 'Submitting...' : 'Submit Job' }}
+
+          </button>
+
+          <button class="btn btn-secondary"
+                  type="button"
+                  (click)="newJob()">
+            New Job
+          </button>
+
+        </div>
+
+      </fieldset>
+
+    </form>
+
+  </section>
+
+  <section class="panel submission-panel">
+
+    <h3>Available GPU Node Types</h3>
+
+    <div class="table-container">
+
+      <table class="data-table">
+
+        <thead>
+          <tr>
+            <th>Node Type</th>
+            <th>GPU Capacity</th>
+            <th>Hourly Cost</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr><td>gpu-s</td><td>1 GPU</td><td>$1.00</td></tr>
+          <tr><td>gpu-m</td><td>4 GPUs</td><td>$4.50</td></tr>
+          <tr><td>gpu-l</td><td>8 GPUs</td><td>$8.50</td></tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p class="muted">
+      The scheduler selects suitable capacity while maintaining
+      team isolation.
+    </p>
+
+  </section>
+
+</div>

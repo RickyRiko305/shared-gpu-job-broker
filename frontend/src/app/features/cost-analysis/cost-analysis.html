@@ -1,0 +1,161 @@
+
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Cost Analysis</h1>
+      <p>Monitor infrastructure billing and team cost attribution.</p>
+    </div>
+
+    <button class="btn btn-secondary"
+            [disabled]="loading()"
+            (click)="load()">
+      Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading() && !summary()) {
+    <div class="loading-state">Loading billing information...</div>
+  }
+
+  @if (summary(); as data) {
+
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+        <div class="kpi-label">Total Infrastructure Cost</div>
+        <div class="kpi-value">
+          {{ data.total_cost | currency:data.currency }}
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Total Nodes Provisioned</div>
+        <div class="kpi-value">{{ data.total_nodes }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Teams Billed</div>
+        <div class="kpi-value">{{ teamCosts().length }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Minimum Node Billing</div>
+        <div class="kpi-value">10 min</div>
+      </div>
+
+    </div>
+
+    <section class="panel">
+
+      <h3>Cost Distribution by Team</h3>
+
+      @for (team of teamCosts(); track team.team) {
+
+        <div class="cost-row">
+
+          <div class="cost-heading">
+            <strong>{{ team.team }}</strong>
+            <span>
+              {{ team.cost | currency:data.currency }}
+              ({{ percentage(team.cost) | number:'1.1-2' }}%)
+            </span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-value"
+                 [style.width.%]="percentage(team.cost)">
+            </div>
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <div class="empty-state">
+          No infrastructure costs recorded.
+        </div>
+
+      }
+
+    </section>
+
+    <section class="panel">
+
+      <h3>Node Billing Details</h3>
+
+      <div class="table-container">
+
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>Node ID</th>
+              <th>Node Type</th>
+              <th>Team</th>
+              <th>Status</th>
+              <th>Lifetime (sec)</th>
+              <th>Billable (sec)</th>
+              <th>Hourly Rate</th>
+              <th>Cost</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (node of data.node_costs; track node.node_id) {
+
+              <tr>
+                <td>{{ node.node_id }}</td>
+                <td>{{ node.node_type }}</td>
+                <td>{{ node.team }}</td>
+
+                <td>
+                  <span class="status" [ngClass]="node.status">
+                    {{ node.status }}
+                  </span>
+                </td>
+
+                <td>{{ node.lifetime_seconds }}</td>
+                <td>{{ node.billable_seconds }}</td>
+
+                <td>
+                  {{ node.price_per_hour | currency:data.currency }}
+                </td>
+
+                <td>
+                  {{ node.cost | currency:data.currency:'symbol':'1.2-6' }}
+                </td>
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="8" class="empty-state">
+                  No billing records available.
+                </td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p class="muted">
+        Costs include startup, execution and idle time, subject
+        to the minimum billing duration. Active node costs
+        represent the amount payable if terminated now.
+      </p>
+
+    </section>
+
+  }
+
+</div>

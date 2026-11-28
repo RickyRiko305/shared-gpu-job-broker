@@ -1,0 +1,42 @@
+.node-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.node-card {
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.node-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.gpu-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gpu-slot {
+  background: #e2e8f0;
+  color: #475569;
+  border-radius: 4px;
+  padding: 12px 4px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.gpu-slot.allocated {
+  background: #2563eb;
+  color: white;
+}
+
+.node-filter {
+  max-width: 200px;
+}

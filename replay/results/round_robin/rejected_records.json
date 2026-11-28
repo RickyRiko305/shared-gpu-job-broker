@@ -1,0 +1,28 @@
+[
+    {
+        "row_number": 88,
+        "reason": "Unsupported GPU request: 3",
+        "data": {
+            "submitted_at": "2025-03-04T10:00:00Z",
+            "team": "nlp",
+            "gpus": "3",
+            "estimated_minutes": "60",
+            "actual_minutes": "55",
+            "priority": "normal",
+            "outcome": "succeeded"
+        }
+    },
+    {
+        "row_number": 393,
+        "reason": "Unsupported GPU request: 16",
+        "data": {
+            "submitted_at": "2025-03-06T11:00:00Z",
+            "team": "nlp",
+            "gpus": "16",
+            "estimated_minutes": "120",
+            "actual_minutes": "100",
+            "priority": "normal",
+            "outcome": "succeeded"
+        }
+    }
+]

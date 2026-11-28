@@ -1,0 +1,186 @@
+
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>GPU Nodes</h1>
+      <p>Monitor node lifecycle and GPU allocation.</p>
+    </div>
+
+    <button class="btn btn-secondary"
+            [disabled]="loading()"
+            (click)="load()">
+      Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="loading-state">Loading nodes...</div>
+  } @else {
+
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+        <div class="kpi-label">Alive Nodes</div>
+        <div class="kpi-value">{{ aliveNodes().length }} / 10</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">GPU Capacity</div>
+        <div class="kpi-value">{{ totalCapacity() }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Allocated / Reserved GPUs</div>
+        <div class="kpi-value">{{ allocatedCapacity() }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Unallocated GPU Capacity</div>
+        <div class="kpi-value">
+          {{ totalCapacity() - allocatedCapacity() }}
+        </div>
+      </div>
+
+    </div>
+
+    <section class="panel">
+
+      <h3>Active Infrastructure</h3>
+
+      <div class="node-grid">
+
+        @for (node of aliveNodes(); track node.id) {
+
+          <div class="node-card">
+
+            <div class="node-heading">
+              <strong>{{ node.node_type }} #{{ node.id }}</strong>
+
+              <span class="status" [ngClass]="node.status">
+                {{ node.status }}
+              </span>
+            </div>
+
+            <p class="muted">Team: {{ node.team }}</p>
+
+            <div class="gpu-slots">
+
+              @for (slot of gpuSlots(node); track slot) {
+
+                <div class="gpu-slot"
+                     [class.allocated]="slot < node.allocated_gpus">
+
+                  GPU {{ slot + 1 }}
+
+                </div>
+
+              }
+
+            </div>
+
+            <p class="muted">
+              {{ node.allocated_gpus }} allocated /
+              {{ node.total_gpus }} GPUs
+            </p>
+
+          </div>
+
+        } @empty {
+          <div class="empty-state">No active GPU nodes.</div>
+        }
+
+      </div>
+
+    </section>
+
+    <section class="panel">
+
+      <div class="page-header">
+
+        <h3>Node History</h3>
+
+        <select class="filter-input node-filter"
+                aria-label="Filter node status"
+                [ngModel]="statusFilter()"
+                (ngModelChange)="statusFilter.set($event)">
+
+          <option value="">All Statuses</option>
+          <option value="starting">Starting</option>
+          <option value="ready">Ready</option>
+          <option value="terminated">Terminated</option>
+          <option value="failed">Failed</option>
+
+        </select>
+
+      </div>
+
+      <div class="table-container">
+
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Provider Node</th>
+              <th>Type</th>
+              <th>Team</th>
+              <th>Status</th>
+              <th>Total GPUs</th>
+              <th>Allocated</th>
+              <th>Free</th>
+              <th>Launched (UTC)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (node of filteredNodes(); track node.id) {
+
+              <tr>
+                <td>{{ node.id }}</td>
+                <td>{{ node.provider_node_id }}</td>
+                <td>{{ node.node_type }}</td>
+                <td>{{ node.team }}</td>
+
+                <td>
+                  <span class="status" [ngClass]="node.status">
+                    {{ node.status }}
+                  </span>
+                </td>
+
+                <td>{{ node.total_gpus }}</td>
+                <td>{{ isAlive(node) ? node.allocated_gpus : '-' }}</td>
+                <td>{{ isAlive(node) ? node.free_gpus : '-' }}</td>
+
+                <td>
+                  {{ node.launched_at * 1000 |
+                     date:'yyyy-MM-dd HH:mm:ss':'UTC' }}
+                </td>
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="9" class="empty-state">
+                  No nodes found.
+                </td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

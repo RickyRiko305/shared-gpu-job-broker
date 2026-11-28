@@ -1,0 +1,137 @@
+
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Simulation Control</h1>
+      <p>Advance simulated time and execute the scheduler.</p>
+    </div>
+
+    <button class="btn btn-secondary"
+            [disabled]="busy()"
+            (click)="refreshTime()">
+      Refresh Clock
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">{{ error() }}</div>
+  }
+
+  @if (message()) {
+    <div class="success-message">{{ message() }}</div>
+  }
+
+  <section class="panel clock-panel">
+
+    <span class="muted">Current Simulation Time (UTC)</span>
+
+    <div class="clock-value">
+
+      @if (currentTime() !== null) {
+
+        {{ currentTime()! * 1000 |
+           date:'yyyy-MM-dd HH:mm:ss':'UTC' }}
+
+      } @else {
+        Unavailable
+      }
+
+    </div>
+
+    <span class="muted">
+      The clock advances only through simulation operations.
+    </span>
+
+  </section>
+
+  <section class="panel">
+
+    <h3>Advance Simulation Time</h3>
+
+    <div class="action-row">
+
+      <button class="btn btn-secondary"
+              [disabled]="busy()"
+              (click)="advance(60)">
+        +1 Minute
+      </button>
+
+      <button class="btn btn-secondary"
+              [disabled]="busy()"
+              (click)="advance(300)">
+        +5 Minutes
+      </button>
+
+      <button class="btn btn-secondary"
+              [disabled]="busy()"
+              (click)="advance(600)">
+        +10 Minutes
+      </button>
+
+      <button class="btn btn-secondary"
+              [disabled]="busy()"
+              (click)="advance(3600)">
+        +1 Hour
+      </button>
+
+      <button class="btn btn-secondary"
+              [disabled]="busy()"
+              (click)="advance(86400)">
+        +1 Day
+      </button>
+
+    </div>
+
+    <div class="custom-duration">
+
+      <div class="form-field">
+
+        <label for="minutes">Custom Duration (Minutes)</label>
+
+        <input id="minutes"
+               type="number"
+               min="1"
+               max="10080"
+               step="1"
+               [ngModel]="customMinutes()"
+               (ngModelChange)="customMinutes.set($event)">
+
+      </div>
+
+      <button class="btn btn-primary"
+              [disabled]="busy() ||
+                          customMinutes() == null ||
+                          customMinutes()! < 1 ||
+                          customMinutes()! > 10080"
+              (click)="advanceCustom()">
+        Advance Time
+      </button>
+
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <h3>Scheduler Operations</h3>
+
+    <p class="muted">
+      Execute the scheduler at the current simulated time.
+    </p>
+
+    <button class="btn btn-primary"
+            [disabled]="busy()"
+            (click)="runScheduler()">
+      Run Scheduler
+    </button>
+
+  </section>
+
+  @if (busy()) {
+    <div class="loading-state">
+      Processing simulation request...
+    </div>
+  }
+
+</div>

@@ -1,0 +1,24 @@
+.clock-panel {
+  text-align: center;
+  padding: 36px;
+}
+
+.clock-value {
+  font-size: clamp(20px, 4vw, 36px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin: 20px 0;
+}
+
+.custom-duration {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.custom-duration .form-field {
+  width: 250px;
+  max-width: 100%;
+}

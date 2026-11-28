@@ -1,0 +1,317 @@
+
+<div class="page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Scheduling Policy Comparison</h1>
+      <p>Historical workload replay: Round Robin versus FIFO.</p>
+    </div>
+
+    <button class="btn btn-secondary"
+            [disabled]="loading()"
+            (click)="load()">
+      Refresh
+    </button>
+
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">{{ error() }}</div>
+  }
+
+  @if (loading() && !report()) {
+    <div class="loading-state">Loading comparison report...</div>
+  }
+
+  @if (report(); as data) {
+
+    <div class="kpi-grid">
+
+      <div class="kpi-card">
+        <div class="kpi-label">Cost Savings</div>
+        <div class="kpi-value">
+          {{ data.summary.cost_savings_usd | currency:'USD' }}
+        </div>
+        <div class="kpi-description">
+          {{ format(data.summary.cost_savings_percentage) }}%
+          improvement
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">GPU Utilization Difference</div>
+        <div class="kpi-value">
+          {{ format(data.summary.gpu_utilization_difference_pp) }} pp
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Average Wait Improvement</div>
+        <div class="kpi-value">
+          {{ format(data.summary.average_wait_improvement_percentage) }}%
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">P95 Wait Improvement</div>
+        <div class="kpi-value">
+          {{ format(data.summary.p95_wait_improvement_percentage) }}%
+        </div>
+      </div>
+
+    </div>
+
+    <section class="panel">
+
+      <h3>Workload Summary</h3>
+
+      <div class="metric-row">
+        <span>Total Trace Records</span>
+        <strong>{{ data.workload.total_records }}</strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Valid Jobs</span>
+        <strong>{{ data.workload.valid_jobs }}</strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Rejected Records</span>
+        <strong>{{ data.workload.rejected_records }}</strong>
+      </div>
+
+      <div class="metric-row">
+        <span>Used GPU Hours</span>
+        <strong>{{ data.workload.used_gpu_hours | number }}</strong>
+      </div>
+
+    </section>
+
+    <section class="panel">
+
+      <h3>Visual Performance Comparison</h3>
+
+      <div class="comparison-legend">
+        <span><i class="legend-rr"></i> Round Robin</span>
+        <span><i class="legend-fifo"></i> FIFO</span>
+      </div>
+
+      @for (metric of data.overall_metrics; track metric.metric) {
+
+        @if (metric.metric === 'Total cost (USD)' ||
+             metric.metric === 'GPU utilization (%)' ||
+             metric.metric === 'Average queue wait (seconds)' ||
+             metric.metric === 'P95 queue wait (seconds)') {
+
+          <div class="comparison-metric">
+
+            <strong>{{ metric.metric }}</strong>
+
+            <div class="comparison-row">
+
+              <span>Round Robin</span>
+
+              <div class="progress-track">
+                <div class="progress-value rr-bar"
+                     [style.width.%]="barWidth(metric.round_robin, metric.fifo)">
+                </div>
+              </div>
+
+              <span>{{ format(metric.round_robin) }}</span>
+
+            </div>
+
+            <div class="comparison-row">
+
+              <span>FIFO</span>
+
+              <div class="progress-track">
+                <div class="progress-value fifo-bar"
+                     [style.width.%]="barWidth(metric.fifo, metric.round_robin)">
+                </div>
+              </div>
+
+              <span>{{ format(metric.fifo) }}</span>
+
+            </div>
+
+          </div>
+
+        }
+
+      }
+
+      <p class="muted">
+        Each metric uses its own scale. Longer bars represent
+        larger values, not necessarily better performance.
+      </p>
+
+    </section>
+
+    <section class="panel">
+
+      <h3>Overall Performance</h3>
+
+      <div class="table-container">
+
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Round Robin</th>
+              <th>FIFO</th>
+              <th>RR Improvement (%)</th>
+              <th>Better Policy</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (metric of data.overall_metrics; track metric.metric) {
+
+              <tr>
+                <td>{{ metric.metric }}</td>
+                <td>{{ format(metric.round_robin) }}</td>
+                <td>{{ format(metric.fifo) }}</td>
+
+                <td
+                  [class.positive]="(metric.improvement_percentage ?? 0) > 0"
+                  [class.negative]="(metric.improvement_percentage ?? 0) < 0">
+
+                  {{ format(metric.improvement_percentage) }}
+
+                </td>
+
+                <td>{{ policyLabel(metric.better_policy) }}</td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <section class="panel">
+
+      <h3>Team-Level Performance</h3>
+
+      @for (team of teams(); track team.name) {
+
+        <details class="team-details">
+
+          <summary>
+            {{ team.name | titlecase }} — {{ team.total_jobs }} jobs
+          </summary>
+
+          <div class="table-container">
+
+            <table class="data-table">
+
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Round Robin</th>
+                  <th>FIFO</th>
+                  <th>Improvement (%)</th>
+                  <th>Better Policy</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (metric of team.metrics; track metric.metric) {
+
+                  <tr>
+                    <td>{{ metric.metric }}</td>
+                    <td>{{ format(metric.round_robin) }}</td>
+                    <td>{{ format(metric.fifo) }}</td>
+
+                    <td
+                      [class.positive]="(metric.improvement_percentage ?? 0) > 0"
+                      [class.negative]="(metric.improvement_percentage ?? 0) < 0">
+
+                      {{ format(metric.improvement_percentage) }}
+
+                    </td>
+
+                    <td>{{ policyLabel(metric.better_policy) }}</td>
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </details>
+
+      }
+
+    </section>
+
+    <section class="panel">
+
+      <h3>Replay Execution Time</h3>
+
+      <div class="metric-row">
+        <span>Round Robin</span>
+        <strong>
+          {{ format(data.replay_execution.round_robin_seconds) }} sec
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>FIFO</span>
+        <strong>
+          {{ format(data.replay_execution.fifo_seconds) }} sec
+        </strong>
+      </div>
+
+      <div class="metric-row">
+        <span>FIFO / Round Robin Runtime Ratio</span>
+        <strong>
+          {{ format(data.replay_execution.fifo_to_round_robin_runtime_ratio) }}
+          x
+        </strong>
+      </div>
+
+      <p class="muted">
+        Replay execution time is implementation-dependent and
+        is different from simulated job execution time.
+      </p>
+
+    </section>
+
+    <section class="panel">
+
+      <h3>Interpretation</h3>
+
+      <p>
+        Positive improvement values favor Round Robin.
+        Negative improvement values favor FIFO.
+      </p>
+
+      <p>
+        Round Robin is the default scheduling policy based on
+        the observed workload results.
+      </p>
+
+      <p class="muted">
+        These results represent one historical workload and
+        provider configuration. They are not a guarantee of
+        performance across all workloads.
+      </p>
+
+    </section>
+
+  }
+
+</div>

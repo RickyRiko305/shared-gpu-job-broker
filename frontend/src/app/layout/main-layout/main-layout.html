@@ -1,0 +1,94 @@
+
+<div class="app-layout"
+     [class.collapsed]="collapsed()">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+
+      <mat-icon>developer_board</mat-icon>
+
+      @if (!collapsed()) {
+        <div class="brand-text">
+          <h2>GPU BROKER</h2>
+          <span>Shared GPU Infrastructure</span>
+        </div>
+      }
+
+    </div>
+
+    <nav class="navigation">
+
+      @if (!collapsed()) {
+        <div class="navigation-heading">
+          WORKSPACE
+        </div>
+      }
+
+      @for (item of navigationItems; track item.route) {
+
+        <a
+          class="navigation-item"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [attr.title]="item.label"
+          [attr.aria-label]="item.label">
+
+          <mat-icon>{{ item.icon }}</mat-icon>
+
+          @if (!collapsed()) {
+            <span>{{ item.label }}</span>
+          }
+
+        </a>
+
+      }
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+      <mat-icon>dns</mat-icon>
+
+      @if (!collapsed()) {
+        <span>Shared GPU Job Broker</span>
+      }
+
+    </div>
+
+  </aside>
+
+  <div class="main-container">
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+
+        <button
+          class="menu-button"
+          aria-label="Toggle sidebar"
+          [attr.aria-expanded]="!collapsed()"
+          (click)="toggleSidebar()">
+
+          <mat-icon>menu</mat-icon>
+
+        </button>
+
+        <span>Shared GPU Job Broker</span>
+
+      </div>
+
+      <span class="environment-label">
+        Simulation Environment
+      </span>
+
+    </header>
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>

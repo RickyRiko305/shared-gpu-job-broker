@@ -1,0 +1,436 @@
+{
+    "workload": {
+        "total_records": 494,
+        "valid_jobs": 492,
+        "rejected_records": 2,
+        "used_gpu_hours": 2103.7
+    },
+    "summary": {
+        "cost_savings_usd": 58.678473,
+        "cost_savings_percentage": 2.0538,
+        "gpu_utilization_difference_pp": 1.66,
+        "average_wait_improvement_percentage": 12.2096,
+        "p95_wait_improvement_percentage": 11.4402
+    },
+    "overall_metrics": [
+        {
+            "metric": "Total cost (USD)",
+            "round_robin": 2798.435833,
+            "fifo": 2857.114306,
+            "difference": -58.678473,
+            "direction": "lower",
+            "improvement_percentage": 2.0538,
+            "better_policy": "round_robin"
+        },
+        {
+            "metric": "Cost per successful job (USD)",
+            "round_robin": 6.317011,
+            "fifo": 6.449468,
+            "difference": -0.132457,
+            "direction": "lower",
+            "improvement_percentage": 2.0538,
+            "better_policy": "round_robin"
+        },
+        {
+            "metric": "GPU utilization (%)",
+            "round_robin": 81.61,
+            "fifo": 79.95,
+            "difference": 1.66,
+            "direction": "higher",
+            "improvement_percentage": 2.0763,
+            "better_policy": "round_robin"
+        },
+        {
+            "metric": "Unused GPU seconds",
+            "round_robin": 1706381,
+            "fifo": 1899058,
+            "difference": -192677,
+            "direction": "lower",
+            "improvement_percentage": 10.1459,
+            "better_policy": "round_robin"
+        },
+        {
+            "metric": "Average queue wait (seconds)",
+            "round_robin": 3933.0,
+            "fifo": 4479.99,
+            "difference": -546.99,
+            "direction": "lower",
+            "improvement_percentage": 12.2096,
+            "better_policy": "round_robin"
+        },
+        {
+            "metric": "Median queue wait (seconds)",
+            "round_robin": 474.0,
+            "fifo": 461.5,
+            "difference": 12.5,
+            "direction": "lower",
+            "improvement_percentage": -2.7086,
+            "better_policy": "fifo"
+        },
+        {
+            "metric": "P95 queue wait (seconds)",
+            "round_robin": 15219,
+            "fifo": 17185,
+            "difference": -1966,
+            "direction": "lower",
+            "improvement_percentage": 11.4402,
+            "better_policy": "round_robin"
+        },
+        {
+            "metric": "Maximum queue wait (seconds)",
+            "round_robin": 16800,
+            "fifo": 18614,
+            "difference": -1814,
+            "direction": "lower",
+            "improvement_percentage": 9.7454,
+            "better_policy": "round_robin"
+        },
+        {
+            "metric": "Average turnaround (seconds)",
+            "round_robin": 9347.63,
+            "fifo": 9894.63,
+            "difference": -547.0,
+            "direction": "lower",
+            "improvement_percentage": 5.5283,
+            "better_policy": "round_robin"
+        },
+        {
+            "metric": "P95 turnaround (seconds)",
+            "round_robin": 18600,
+            "fifo": 20320,
+            "difference": -1720,
+            "direction": "lower",
+            "improvement_percentage": 8.4646,
+            "better_policy": "round_robin"
+        },
+        {
+            "metric": "Completed jobs per hour",
+            "round_robin": 3.05,
+            "fifo": 3.05,
+            "difference": 0.0,
+            "direction": "higher",
+            "improvement_percentage": 0.0,
+            "better_policy": "equal"
+        },
+        {
+            "metric": "Total nodes provisioned",
+            "round_robin": 200,
+            "fifo": 194,
+            "difference": 6,
+            "direction": "neutral",
+            "improvement_percentage": null,
+            "better_policy": "not_applicable"
+        },
+        {
+            "metric": "Failed nodes",
+            "round_robin": 4,
+            "fifo": 4,
+            "difference": 0,
+            "direction": "lower",
+            "improvement_percentage": 0.0,
+            "better_policy": "equal"
+        }
+    ],
+    "teams": {
+        "forecast": {
+            "total_jobs": 64,
+            "metrics": [
+                {
+                    "metric": "Average queue wait (seconds)",
+                    "round_robin": 597.05,
+                    "fifo": 483.03,
+                    "difference": 114.02,
+                    "direction": "lower",
+                    "improvement_percentage": -23.6052,
+                    "better_policy": "fifo"
+                },
+                {
+                    "metric": "P95 queue wait (seconds)",
+                    "round_robin": 2746,
+                    "fifo": 2287,
+                    "difference": 459,
+                    "direction": "lower",
+                    "improvement_percentage": -20.07,
+                    "better_policy": "fifo"
+                },
+                {
+                    "metric": "Maximum queue wait (seconds)",
+                    "round_robin": 5026,
+                    "fifo": 3055,
+                    "difference": 1971,
+                    "direction": "lower",
+                    "improvement_percentage": -64.5172,
+                    "better_policy": "fifo"
+                },
+                {
+                    "metric": "GPU utilization (%)",
+                    "round_robin": 72.86,
+                    "fifo": 72.57,
+                    "difference": 0.29,
+                    "direction": "higher",
+                    "improvement_percentage": 0.3996,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Total cost (USD)",
+                    "round_robin": 249.232778,
+                    "fifo": 250.281528,
+                    "difference": -1.04875,
+                    "direction": "lower",
+                    "improvement_percentage": 0.419,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Cost per successful job (USD)",
+                    "round_robin": 4.450585,
+                    "fifo": 4.469313,
+                    "difference": -0.018728,
+                    "direction": "lower",
+                    "improvement_percentage": 0.419,
+                    "better_policy": "round_robin"
+                }
+            ]
+        },
+        "nlp": {
+            "total_jobs": 83,
+            "metrics": [
+                {
+                    "metric": "Average queue wait (seconds)",
+                    "round_robin": 498.02,
+                    "fifo": 510.45,
+                    "difference": -12.43,
+                    "direction": "lower",
+                    "improvement_percentage": 2.4351,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "P95 queue wait (seconds)",
+                    "round_robin": 1616,
+                    "fifo": 2005,
+                    "difference": -389,
+                    "direction": "lower",
+                    "improvement_percentage": 19.4015,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Maximum queue wait (seconds)",
+                    "round_robin": 1991,
+                    "fifo": 3576,
+                    "difference": -1585,
+                    "direction": "lower",
+                    "improvement_percentage": 44.3233,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "GPU utilization (%)",
+                    "round_robin": 80.45,
+                    "fifo": 76.3,
+                    "difference": 4.15,
+                    "direction": "higher",
+                    "improvement_percentage": 5.4391,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Total cost (USD)",
+                    "round_robin": 499.742361,
+                    "fifo": 526.081667,
+                    "difference": -26.339306,
+                    "direction": "lower",
+                    "improvement_percentage": 5.0067,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Cost per successful job (USD)",
+                    "round_robin": 7.242643,
+                    "fifo": 7.624372,
+                    "difference": -0.381729,
+                    "direction": "lower",
+                    "improvement_percentage": 5.0067,
+                    "better_policy": "round_robin"
+                }
+            ]
+        },
+        "platform": {
+            "total_jobs": 25,
+            "metrics": [
+                {
+                    "metric": "Average queue wait (seconds)",
+                    "round_robin": 606.28,
+                    "fifo": 2585.16,
+                    "difference": -1978.88,
+                    "direction": "lower",
+                    "improvement_percentage": 76.5477,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "P95 queue wait (seconds)",
+                    "round_robin": 3010,
+                    "fifo": 17137,
+                    "difference": -14127,
+                    "direction": "lower",
+                    "improvement_percentage": 82.4357,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Maximum queue wait (seconds)",
+                    "round_robin": 4630,
+                    "fifo": 17197,
+                    "difference": -12567,
+                    "direction": "lower",
+                    "improvement_percentage": 73.0767,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "GPU utilization (%)",
+                    "round_robin": 57.92,
+                    "fifo": 53.63,
+                    "difference": 4.29,
+                    "direction": "higher",
+                    "improvement_percentage": 7.9993,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Total cost (USD)",
+                    "round_robin": 374.614444,
+                    "fifo": 407.614444,
+                    "difference": -33.0,
+                    "direction": "lower",
+                    "improvement_percentage": 8.0959,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Cost per successful job (USD)",
+                    "round_robin": 17.027929,
+                    "fifo": 18.527929,
+                    "difference": -1.5,
+                    "direction": "lower",
+                    "improvement_percentage": 8.0959,
+                    "better_policy": "round_robin"
+                }
+            ]
+        },
+        "speech": {
+            "total_jobs": 56,
+            "metrics": [
+                {
+                    "metric": "Average queue wait (seconds)",
+                    "round_robin": 662.7,
+                    "fifo": 420.5,
+                    "difference": 242.2,
+                    "direction": "lower",
+                    "improvement_percentage": -57.5981,
+                    "better_policy": "fifo"
+                },
+                {
+                    "metric": "P95 queue wait (seconds)",
+                    "round_robin": 1504,
+                    "fifo": 1363,
+                    "difference": 141,
+                    "direction": "lower",
+                    "improvement_percentage": -10.3448,
+                    "better_policy": "fifo"
+                },
+                {
+                    "metric": "Maximum queue wait (seconds)",
+                    "round_robin": 13587,
+                    "fifo": 1987,
+                    "difference": 11600,
+                    "direction": "lower",
+                    "improvement_percentage": -583.7947,
+                    "better_policy": "fifo"
+                },
+                {
+                    "metric": "GPU utilization (%)",
+                    "round_robin": 93.57,
+                    "fifo": 93.0,
+                    "difference": 0.57,
+                    "direction": "higher",
+                    "improvement_percentage": 0.6129,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Total cost (USD)",
+                    "round_robin": 1123.457222,
+                    "fifo": 1129.526528,
+                    "difference": -6.069306,
+                    "direction": "lower",
+                    "improvement_percentage": 0.5373,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Cost per successful job (USD)",
+                    "round_robin": 22.469144,
+                    "fifo": 22.590531,
+                    "difference": -0.121387,
+                    "direction": "lower",
+                    "improvement_percentage": 0.5373,
+                    "better_policy": "round_robin"
+                }
+            ]
+        },
+        "vision": {
+            "total_jobs": 264,
+            "metrics": [
+                {
+                    "metric": "Average queue wait (seconds)",
+                    "round_robin": 6830.38,
+                    "fifo": 7737.5,
+                    "difference": -907.12,
+                    "direction": "lower",
+                    "improvement_percentage": 11.7237,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "P95 queue wait (seconds)",
+                    "round_robin": 16022,
+                    "fifo": 17965,
+                    "difference": -1943,
+                    "direction": "lower",
+                    "improvement_percentage": 10.8155,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "Maximum queue wait (seconds)",
+                    "round_robin": 16800,
+                    "fifo": 18614,
+                    "difference": -1814,
+                    "direction": "lower",
+                    "improvement_percentage": 9.7454,
+                    "better_policy": "round_robin"
+                },
+                {
+                    "metric": "GPU utilization (%)",
+                    "round_robin": 77.4,
+                    "fifo": 78.31,
+                    "difference": -0.91,
+                    "direction": "higher",
+                    "improvement_percentage": -1.162,
+                    "better_policy": "fifo"
+                },
+                {
+                    "metric": "Total cost (USD)",
+                    "round_robin": 551.389028,
+                    "fifo": 543.610139,
+                    "difference": 7.778889,
+                    "direction": "lower",
+                    "improvement_percentage": -1.431,
+                    "better_policy": "fifo"
+                },
+                {
+                    "metric": "Cost per successful job (USD)",
+                    "round_robin": 2.241419,
+                    "fifo": 2.209797,
+                    "difference": 0.031622,
+                    "direction": "lower",
+                    "improvement_percentage": -1.431,
+                    "better_policy": "fifo"
+                }
+            ]
+        }
+    },
+    "replay_execution": {
+        "round_robin_seconds": 195.993,
+        "fifo_seconds": 2283.512,
+        "fifo_to_round_robin_runtime_ratio": 11.651
+    }
+}
